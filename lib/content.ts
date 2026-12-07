@@ -1,6 +1,7 @@
 // All copy on the site. Sources: the October 2026 resume (education, experience,
 // skills, four of the projects), the Veyra AI README plus its stack table, and the
-// Project Gundam report (hardware, software and measured results).
+// Project Gundam report (hardware, software and measured results), and the MedBot README
+// and architecture diagram.
 // Nothing here should be added unless it can be traced to one of those.
 
 export const PROFILE = {
@@ -42,7 +43,8 @@ export type Project = {
   tech: Tech[]
   stack?: StackRow[]
   note?: string
-  image?: { src: string; alt: string; width: number; height: number }
+  // A diagram shows in the project file but not as card art, where only its empty corner would show
+  image?: { src: string; alt: string; width: number; height: number; diagram?: boolean }
   featured?: boolean
   /** A team project names everyone, so "What I built" becomes "What we built" */
   team?: { members: string[]; guide?: string; context?: string }
@@ -147,48 +149,6 @@ export const PROJECTS: Project[] = [
     }
   },
   {
-    id: 'medbot',
-    title: 'MedBot',
-    subtitle: 'AI Clinical Report Summarizer',
-    category: 'Healthcare NLP · Agentic AI',
-    year: '2025',
-    problem: 'Physicians spend significant time reading long clinical reports before they can act on them.',
-    built: [
-      'A fine-tuned clinical NLP pipeline that summarises clinical reports.',
-      'An agentic clarification loop that requests follow-up data when confidence drops below a threshold.'
-    ],
-    results: [
-      'Cut estimated physician review time by 35%.',
-      'Awarded Best Technical Project at the MSRIT hackathon (2024).'
-    ],
-    tech: [t('Python', 'python'), t('Hugging Face Transformers', 'huggingface'), t('spaCy', 'spacy'), t('Flask', 'flask'), t('LangChain', 'langchain')]
-  },
-  {
-    id: 'chat',
-    title: 'Secure AI Chat Platform',
-    subtitle: 'Secure Full-Stack AI Chat Platform',
-    category: 'Full-stack · AI',
-    year: '2024',
-    problem: 'Multi-user AI chat needs live streaming answers, memory and access control without giving up security.',
-    built: [
-      'Real-time streaming LLM responses with conversation memory.',
-      'Multi-user role-based access control (RBAC) with JWT authentication.',
-      'An assistant that queries a live database inline within the conversation flow.',
-      'Containerised with Docker and a full CI/CD pipeline on GitHub Actions.'
-    ],
-    tech: [
-      t('MongoDB', 'mongodb'),
-      t('Express', 'express'),
-      t('React', 'react'),
-      t('Node.js', 'nodedotjs'),
-      t('Anthropic API', 'anthropic'),
-      t('JWT', 'jsonwebtokens'),
-      t('Redis', 'redis'),
-      t('Docker', 'docker'),
-      t('GitHub Actions', 'githubactions')
-    ]
-  },
-  {
     id: 'gundam',
     title: 'Project Gundam',
     subtitle: 'Quadruped robot with on-device object tracking',
@@ -276,6 +236,93 @@ export const PROJECTS: Project[] = [
       { label: 'CPU temperature', value: '50–58 °C' },
       { label: 'One walk cycle', value: 'About 5 s' },
       { label: 'Battery life', value: 'About 30 min of on-and-off walking' }
+    ]
+  },
+  {
+    id: 'medbot',
+    title: 'MedBot',
+    subtitle: 'GraphRAG chatbot for heart reports',
+    category: 'Healthcare NLP · Agentic AI',
+    year: '2025',
+    problem:
+      'Heart reports are long and dense, and checking them against clinical guidelines takes a specialist time. MedBot lets you upload heart-related reports and ask any question about them, with answers grounded in the guidelines.',
+    built: [
+      'A chatbot that takes uploaded heart reports and answers questions about them, such as whether the care follows the guidelines.',
+      'A GraphRAG pipeline that stores clinical guidelines as a knowledge graph, so the model reasons over how the rules relate instead of over loose text snippets.',
+      'A fine-tuned clinical NLP pipeline that summarises clinical reports.',
+      'An agentic clarification loop that requests follow-up data when confidence drops below a threshold.'
+    ],
+    results: [
+      'Cut estimated physician review time by 35%.',
+      'Awarded Best Technical Project at the MSRIT hackathon (2024).'
+    ],
+    tech: [t('Python', 'python'), t('Hugging Face Transformers', 'huggingface'), t('spaCy', 'spacy'), t('Flask', 'flask'), t('LangChain', 'langchain')],
+    image: {
+      src: '/medbot-architecture.webp',
+      diagram: true,
+      alt: 'MedBot architecture: a heart report flows through a retrieval module (NLP extractor and a clinical guideline knowledge graph) and a generation module (prompt construction and an LLM) to an adherence assessment with citations.',
+      width: 1198,
+      height: 1116
+    },
+    sections: [
+      {
+        title: 'Retrieval module',
+        items: [
+          'An NLP information extractor pulls the entities and findings out of the patient heart report.',
+          'The findings are mapped onto a clinical guideline knowledge graph and queried for the rules that apply.',
+          'The query returns both the relevant guideline rules and the graph path that supports them.'
+        ]
+      },
+      {
+        title: 'Generation module',
+        items: [
+          'The prompt is built from three parts: the matching guideline rules, the original report text and the user’s question.',
+          'The LLM answers from that augmented prompt, using the knowledge-graph path as evidence.',
+          'The output is an adherence assessment with citations back to the guidelines.'
+        ]
+      },
+      {
+        title: 'Why GraphRAG',
+        items: [
+          'Guidelines define rules that depend on each other. Standard RAG retrieves separate text snippets and can struggle to combine rules spread across them.',
+          'A knowledge graph keeps those relationships explicit, which can make adherence checks more accurate and easier to explain.'
+        ]
+      },
+      {
+        title: 'Research it builds on',
+        items: [
+          'Li et al.: standard RAG with Llama 3.1 to extract atrial-fibrillation risk factors (CHA2DS2-VASc) from clinical notes.',
+          'Blood et al. (RECTIFIER): a LangChain and GPT-4 RAG pipeline that screens patients for a heart failure clinical trial.',
+          'Zakka et al. (CLEAR): entity-augmented retrieval that finds clinical entities first, then retrieves the text around them.',
+          'Wu et al.: RAG combined with chain-of-thought reasoning over medical ontologies for rare-disease diagnosis.',
+          'Ran et al. (Ram-EHR): retrieval from medical knowledge graphs such as UMLS to improve predictions from health records.'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'chat',
+    title: 'Secure AI Chat Platform',
+    subtitle: 'Secure Full-Stack AI Chat Platform',
+    category: 'Full-stack · AI',
+    year: '2024',
+    problem: 'Multi-user AI chat needs live streaming answers, memory and access control without giving up security.',
+    built: [
+      'Real-time streaming LLM responses with conversation memory.',
+      'Multi-user role-based access control (RBAC) with JWT authentication.',
+      'An assistant that queries a live database inline within the conversation flow.',
+      'Containerised with Docker and a full CI/CD pipeline on GitHub Actions.'
+    ],
+    tech: [
+      t('MongoDB', 'mongodb'),
+      t('Express', 'express'),
+      t('React', 'react'),
+      t('Node.js', 'nodedotjs'),
+      t('Anthropic API', 'anthropic'),
+      t('JWT', 'jsonwebtokens'),
+      t('Redis', 'redis'),
+      t('Docker', 'docker'),
+      t('GitHub Actions', 'githubactions')
     ]
   },
   {
@@ -370,6 +417,18 @@ export const SKILLS = [
 ]
 
 export const EXPERIENCE = [
+  {
+    role: 'Full-Stack Developer Intern',
+    org: 'Zool Tech Solutions',
+    dates: 'November 2026 – Present',
+    points: [
+      'Building a secure AI workspace end to end: a Next.js 15, React 19 and TypeScript frontend, a Python FastAPI backend with a background worker and Redis, and Supabase for data and authentication.',
+      'Document question answering over PDF, DOCX, CSV and scanned pages (OCR), with hybrid search and sentence-level citations that flag unsupported claims.',
+      'Real-time project boards over WebSockets, with presence, conflict handling and offline replay.',
+      'Durable LangGraph workflows that pause for human approval, and prompt-injection protection so document text can never grant tool access.',
+      'A tamper-evident change history and audit trail, CI running Ruff, mypy, pytest, ESLint, tsc and Vitest, and deployment on Vercel and Render.'
+    ]
+  },
   {
     role: 'AI/ML Intern',
     org: 'AI Tech Gen Technologies',

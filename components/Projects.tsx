@@ -193,7 +193,7 @@ const initials = (title: string) =>
     .toUpperCase()
 
 function CardArt({ project, index }: { project: Project; index: number }) {
-  if (project.image) {
+  if (project.image && !project.image.diagram) {
     return <img className='card-img' src={project.image.src} alt='' width={project.image.width} height={project.image.height} loading='lazy' decoding='async' />
   }
 
