@@ -24,7 +24,7 @@ const DEPTH_SPRING = { stiffness: 50, damping: 18, mass: 0.9 }
 
 /**
  * The hero's pointer layer, modelled on an ink spotlight: inside a circle that follows the pointer the
- * outlined name is printed solid in mint and the portrait turns to an ink-and-mint duotone. The name and
+ * outlined name is printed solid in aurora green and the portrait turns to an ink-and-green duotone. The name and
  * portrait also drift apart a little for depth. The site-wide Cursor draws the pointer itself.
  */
 export default function HeroFx({ portrait, first, last }: Props) {

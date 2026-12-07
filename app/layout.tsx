@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 
 const LOADER_SCRIPT = `(function(){var d=document.documentElement;d.classList.add('js');if(location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('is-loading');setTimeout(function(){d.classList.remove('is-loading')},4500)})()`
 
-export const viewport: Viewport = { themeColor: '#001a27', colorScheme: 'dark' }
+export const viewport: Viewport = { themeColor: '#0b1426', colorScheme: 'dark' }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

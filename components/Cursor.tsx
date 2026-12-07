@@ -76,7 +76,7 @@ export default function Cursor() {
     let bx = -100
     let by = -100
     let points: Point[] = []
-    let accent = '0 194 255'
+    let accent = '61 245 166'
 
     const size = () => {
       const ratio = Math.min(window.devicePixelRatio || 1, 2)

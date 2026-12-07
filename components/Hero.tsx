@@ -10,7 +10,7 @@ const PORTRAIT = {
   height: 1204
 }
 
-/** The ink filters used by the hero: an organic edge for the ink pool, and the mint duotone for the spotlight. */
+/** The ink filters used by the hero: an organic edge for the ink pool, and the green duotone for the spotlight. */
 function HeroFilters() {
   return (
     <svg width='0' height='0' aria-hidden focusable='false' className='svg-defs'>
@@ -20,9 +20,9 @@ function HeroFilters() {
           values='0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0'
         />
         <feComponentTransfer>
-          <feFuncR type='table' tableValues='0 0 0.48 0.9' />
-          <feFuncG type='table' tableValues='0.12 0.49 0.94 0.99' />
-          <feFuncB type='table' tableValues='0.18 0.65 1 1' />
+          <feFuncR type='table' tableValues='0.043 0.05 0.24 0.93' />
+          <feFuncG type='table' tableValues='0.078 0.42 0.96 0.95' />
+          <feFuncB type='table' tableValues='0.149 0.33 0.65 0.97' />
         </feComponentTransfer>
       </filter>
 
@@ -45,18 +45,18 @@ function InkPool() {
           <feDisplacementMap in='SourceGraphic' scale='70' />
         </filter>
         <radialGradient id='vg-ink-fill' cx='50%' cy='46%' r='55%'>
-          <stop offset='0%' stopColor='#003a56' />
-          <stop offset='55%' stopColor='#00283b' />
-          <stop offset='100%' stopColor='#001d2b' />
+          <stop offset='0%' stopColor='#1b2d50' />
+          <stop offset='55%' stopColor='#142342' />
+          <stop offset='100%' stopColor='#0f1a31' />
         </radialGradient>
       </defs>
       <g filter='url(#vg-ink-edge)'>
         <circle cx='200' cy='200' r='150' fill='url(#vg-ink-fill)' />
-        <circle cx='332' cy='92' r='14' fill='#002a3e' />
-        <circle cx='70' cy='300' r='9' fill='#002a3e' />
-        <circle cx='350' cy='300' r='6' fill='#002a3e' />
+        <circle cx='332' cy='92' r='14' fill='#142342' />
+        <circle cx='70' cy='300' r='9' fill='#142342' />
+        <circle cx='350' cy='300' r='6' fill='#142342' />
       </g>
-      <circle cx='200' cy='200' r='150' fill='none' stroke='rgba(0,194,255,0.14)' strokeWidth='0.8' filter='url(#vg-ink-edge)' />
+      <circle cx='200' cy='200' r='150' fill='none' stroke='rgba(61,245,166,0.16)' strokeWidth='0.8' filter='url(#vg-ink-edge)' />
     </svg>
   )
 }

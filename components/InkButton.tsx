@@ -13,7 +13,7 @@ type Props = {
 }
 
 /**
- * An outlined pill with a mint disc. On hover or keyboard focus ink floods the pill outward from the disc,
+ * An outlined pill with an accent-coloured disc. On hover or keyboard focus ink floods the pill outward from the disc,
  * the label turns light, and the arrow leaves its disc as a fresh one slides in.
  */
 export function InkButton({ href, label, icon = 'right', variant = 'outline', download, external, className }: Props) {
