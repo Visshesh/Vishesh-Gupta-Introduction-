@@ -177,7 +177,7 @@ export default function Home() {
               <div className='resume-copy'>
                 <p className='resume-text'>
                   Education, skills, experience and projects on one page. This public copy leaves out my phone number and
-                  email; reach me on LinkedIn.
+                  email; you can email me from the contact section below.
                 </p>
                 <div className='hero-actions'>
                   <Dossier />
@@ -222,10 +222,15 @@ export default function Home() {
               <em>in mind?</em>
             </h2>
             <p className='contact-text'>
-              For roles, collaborations or a question about my work, message me on LinkedIn. My code lives on GitHub.
+              For roles, collaborations or a question about my work, email me or message me on LinkedIn. My code lives on
+              GitHub.
             </p>
+            <a href={PROFILE.gmail} target='_blank' rel='noreferrer' className='contact-email u-link'>
+              {PROFILE.email}
+            </a>
             <div className='hero-actions'>
-              <InkButton href={PROFILE.linkedin} label='Message on LinkedIn' icon='external' variant='solid' external />
+              <InkButton href={PROFILE.gmail} label='Email me' icon='external' variant='solid' external />
+              <InkButton href={PROFILE.linkedin} label='LinkedIn' icon='external' external />
               <InkButton href={PROFILE.github} label='GitHub' icon='external' external />
             </div>
           </div>

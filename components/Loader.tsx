@@ -53,7 +53,9 @@ export default function Loader() {
       doneTimer = window.setTimeout(finish, EXIT_MS)
     }
 
-    const elapsed = performance.now()
+    // Timed from the first paint (noted by the head script), so a slow phone still sees the whole animation
+    const paintedAt = (window as Window & { __vgPaint?: number }).__vgPaint
+    const elapsed = paintedAt === undefined ? 0 : performance.now() - paintedAt
     leaveTimer = window.setTimeout(leave, Math.max(0, LEAVE_AT_MS - elapsed))
 
     const skip = (event: Event) => {

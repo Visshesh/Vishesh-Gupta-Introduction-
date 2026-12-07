@@ -38,7 +38,10 @@ export const metadata: Metadata = {
   }
 }
 
-const LOADER_SCRIPT = `(function(){var d=document.documentElement;d.classList.add('js');if(location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('is-loading');setTimeout(function(){d.classList.remove('is-loading')},4500)})()`
+// Runs before the first paint. A reload always starts at the top of the page (the browser would otherwise restore the
+// old scroll position or jump back to the section in the address bar), so it also replays the loading screen. A fresh
+// link to a section still opens at that section.
+const LOADER_SCRIPT = `(function(){var d=document.documentElement,h=history,l=location,p=performance;d.classList.add('js');try{if('scrollRestoration' in h)h.scrollRestoration='manual';var n=p.getEntriesByType&&p.getEntriesByType('navigation')[0];var re=n?n.type==='reload':p.navigation&&p.navigation.type===1;if(re&&l.hash)h.replaceState(h.state,'',l.pathname+l.search)}catch(e){}if(!l.hash)scrollTo(0,0);if(l.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('is-loading');var off=function(){d.classList.remove('is-loading')};setTimeout(off,9000);requestAnimationFrame(function(){window.__vgPaint=p.now();setTimeout(off,4500)})})()`
 
 export const viewport: Viewport = { themeColor: '#0b1426', colorScheme: 'dark' }
 
@@ -48,7 +51,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         {/* Marks that scripts run, so reveals only hide content when they can also show it. It also turns on
             the loading screen, except under reduced motion or for a link to a section, and always lifts it
-            within 4.5s even if the rest of the page's scripts never arrive. */}
+            within 4.5s of the first paint even if the rest of the page's scripts never arrive. */}
         <script dangerouslySetInnerHTML={{ __html: LOADER_SCRIPT }} />
       </head>
       <body>

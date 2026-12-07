@@ -11,6 +11,9 @@ export const PROFILE = {
   location: 'Bengaluru, India',
   github: 'https://github.com/Visshesh',
   linkedin: 'https://www.linkedin.com/in/vishesh-gupta1214',
+  email: 'visheshgupta1214@gmail.com',
+  // Opens a new message to the address in Gmail on the web (or the Gmail app on a phone)
+  gmail: 'https://mail.google.com/mail/?view=cm&fs=1&to=visheshgupta1214@gmail.com',
   resume: '/vishesh-gupta-resume.pdf',
   summary:
     'Computer Science engineer specialising in Cyber Security at MS Ramaiah Institute of Technology. I build agentic AI systems, full-stack web applications and security tooling.'
@@ -21,7 +24,7 @@ export const FOCUS = [
     title: 'Agentic AI & LLMs',
     text: 'LangChain, LangGraph, RAG, function calling and multi-agent orchestration.'
   },
-  { title: 'Full-stack / Backend', text: 'MERN, Flask, FastAPI, GraphQL, REST, Redis and WebSockets.' },
+  { title: 'Full-stack / Backend', text: 'MERN (MongoDB, Express, React, Node.js), Flask, FastAPI, GraphQL, REST, Redis and WebSockets.' },
   { title: 'Cloud & DevOps', text: 'Docker, GitHub Actions CI/CD, AWS (EC2, S3, Lambda) and GCP.' },
   { title: 'Security', text: 'Cyber Security specialisation; CVE-prioritised scanning and CVSS reporting.' }
 ]

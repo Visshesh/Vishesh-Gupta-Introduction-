@@ -13,7 +13,7 @@ The site is a single long page with a dark, technical look. It is built with Nex
 | **Skills** | The toolkit, filterable by AI, languages, full-stack, and cloud and tools |
 | **Experience and education** | Roles, studies and certifications |
 | **Resume** | A preview of the resume with a PDF download |
-| **Contact** | LinkedIn and GitHub |
+| **Contact** | Email (opens a new message in Gmail), LinkedIn and GitHub |
 
 ### Featured projects
 
@@ -78,5 +78,6 @@ node scripts/gen-icons.mjs
 
 ## Contact
 
+- Email: [visheshgupta1214@gmail.com](mailto:visheshgupta1214@gmail.com)
 - LinkedIn: [vishesh-gupta1214](https://www.linkedin.com/in/vishesh-gupta1214)
 - GitHub: [Visshesh](https://github.com/Visshesh)

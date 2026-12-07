@@ -538,47 +538,78 @@ a {
   transform: translate(-170%, 170%);
 }
 
-.ink-btn:hover,
+/* Keyboard focus always shows the flood; hover only where a pointer can really hover, so a tap on a phone never
+   leaves the button stuck in its hover state */
 .ink-btn:focus-visible {
   border-color: var(--accent);
   color: var(--ink);
 }
 
-.ink-btn:hover::before,
 .ink-btn:focus-visible::before {
   transform: scale(16);
 }
 
-.ink-btn:hover .ink-btn-mark,
 .ink-btn:focus-visible .ink-btn-mark {
   background: var(--ink);
   color: var(--accent);
   transform: scale(1.05);
 }
 
-.ink-btn:hover .ink-btn-arrow-out,
 .ink-btn:focus-visible .ink-btn-arrow-out {
   transform: translateX(170%);
 }
 
-.ink-btn--down:hover .ink-btn-arrow-out,
 .ink-btn--down:focus-visible .ink-btn-arrow-out {
   transform: translate(170%, 170%);
 }
 
-.ink-btn--download:hover .ink-btn-arrow-out,
 .ink-btn--download:focus-visible .ink-btn-arrow-out {
   transform: translateY(170%);
 }
 
-.ink-btn--external:hover .ink-btn-arrow-out,
 .ink-btn--external:focus-visible .ink-btn-arrow-out {
   transform: translate(170%, -170%);
 }
 
-.ink-btn:hover .ink-btn-arrow-in,
 .ink-btn:focus-visible .ink-btn-arrow-in {
   transform: none;
+}
+
+@media (hover: hover) {
+  .ink-btn:hover {
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+
+  .ink-btn:hover::before {
+    transform: scale(16);
+  }
+
+  .ink-btn:hover .ink-btn-mark {
+    background: var(--ink);
+    color: var(--accent);
+    transform: scale(1.05);
+  }
+
+  .ink-btn:hover .ink-btn-arrow-out {
+    transform: translateX(170%);
+  }
+
+  .ink-btn--down:hover .ink-btn-arrow-out {
+    transform: translate(170%, 170%);
+  }
+
+  .ink-btn--download:hover .ink-btn-arrow-out {
+    transform: translateY(170%);
+  }
+
+  .ink-btn--external:hover .ink-btn-arrow-out {
+    transform: translate(170%, -170%);
+  }
+
+  .ink-btn:hover .ink-btn-arrow-in {
+    transform: none;
+  }
 }
 
 .ink-btn:focus-visible {
@@ -3393,6 +3424,15 @@ button.ink-btn {
   color: var(--muted);
 }
 
+.contact-email {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-family: var(--font-code);
+  font-size: clamp(15px, 1.6vw, 20px);
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+
 /* ------------------------------------------------------------------ Project write-ups */
 
 .file-meta-row {
@@ -3533,4 +3573,22 @@ button.ink-btn {
   text-align: right;
   color: var(--text);
   font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------------ Phones and tablets */
+
+/* Cheaper effects where the GPU is small: a solid header instead of a live blur, and the ink pool fades in rather
+   than scaling, so its turbulence filter is drawn once instead of on every frame */
+@media (hover: none), (max-width: 1023px) {
+  .site-header {
+    background: rgb(11 20 38 / 0.94);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: none), (prefers-reduced-motion: no-preference) and (max-width: 1023px) {
+  .hero-ink {
+    animation: fade 0.9s var(--ease) 0s backwards;
+  }
 }

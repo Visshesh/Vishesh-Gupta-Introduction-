@@ -15,9 +15,11 @@ export default function Reveal() {
     const check = () => {
       frame = 0
       const limit = window.innerHeight * 0.94
+      // At the very bottom nothing can scroll further into view, so everything left is shown
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4
 
       pending = pending.filter(item => {
-        if (item.getBoundingClientRect().top < limit) {
+        if (atEnd || item.getBoundingClientRect().top < limit) {
           item.classList.add('is-in')
 
           return false
