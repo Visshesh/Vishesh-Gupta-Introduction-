@@ -75,6 +75,50 @@ function MeasuredTable({ project }: { project: Project }) {
   )
 }
 
+function Gallery({ project }: { project: Project }) {
+  if (!project.gallery) return null
+
+  return (
+    <>
+      {project.gallery.map(figure => (
+        <figure key={figure.src} className='file-figure'>
+          <img src={figure.src} alt={figure.alt} width={figure.width} height={figure.height} loading='lazy' decoding='async' />
+          <figcaption className='label'>{figure.caption}</figcaption>
+        </figure>
+      ))}
+    </>
+  )
+}
+
+/** Horizontal bars, each labelled with its value so the chart never relies on bar length alone */
+function BarChart({ project }: { project: Project }) {
+  const chart = project.chart
+
+  if (!chart) return null
+
+  const max = Math.max(...chart.items.map(item => item.value))
+
+  return (
+    <figure className='bars'>
+      <figcaption className='bars-head'>
+        <span className='bars-title'>{chart.title}</span>
+        <span className='bars-note'>{chart.note}</span>
+      </figcaption>
+      <ul className='bars-list'>
+        {chart.items.map(item => (
+          <li key={item.label} className='bars-row'>
+            <span className='bars-label'>{item.label}</span>
+            <span className='bars-track' aria-hidden>
+              <span className='bars-fill' style={{ width: `${(item.value / max) * 100}%` }} />
+            </span>
+            <span className='bars-value'>{item.value.toFixed(1)}%</span>
+          </li>
+        ))}
+      </ul>
+    </figure>
+  )
+}
+
 function ProjectBody({ project }: { project: Project }) {
   return (
     <div className={`proj-body ${project.featured ? 'proj-body--featured' : ''}`}>
@@ -115,6 +159,12 @@ function ProjectBody({ project }: { project: Project }) {
         {project.measured && (
           <Detail label='Measured'>
             <MeasuredTable project={project} />
+            <BarChart project={project} />
+          </Detail>
+        )}
+        {project.gallery && (
+          <Detail label='Figures'>
+            <Gallery project={project} />
           </Detail>
         )}
         {project.team && (
@@ -314,6 +364,8 @@ function ProjectFile({ project, index, phase }: { project: Project; index: numbe
               </ul>
             </section>
 
+            <Gallery project={project} />
+
             {project.sections && (
               <div className='file-sections'>
                 {project.sections.map((section, i) => (
@@ -337,6 +389,7 @@ function ProjectFile({ project, index, phase }: { project: Project; index: numbe
                   <span aria-hidden>{'>>'}</span> Measured on the robot
                 </h3>
                 <MeasuredTable project={project} />
+                <BarChart project={project} />
               </section>
             )}
 

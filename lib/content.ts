@@ -1,6 +1,6 @@
 // All copy on the site. Sources: the October 2026 resume (education, experience,
 // skills, four of the projects), the Veyra AI README plus its stack table, and the
-// Project Gundam report (hardware, software and measured results), and the MedBot README
+// Project Gundam report and write-up (hardware, software, measured results), and the MedBot README
 // and architecture diagram.
 // Nothing here should be added unless it can be traced to one of those.
 
@@ -54,6 +54,10 @@ export type Project = {
   sections?: { title: string; items: string[] }[]
   /** A table of measured figures */
   measured?: { label: string; value: string }[]
+  /** Extra figures shown in the project file, such as an architecture diagram */
+  gallery?: { src: string; alt: string; width: number; height: number; caption: string }[]
+  /** A horizontal bar chart of percentages */
+  chart?: { title: string; note: string; items: { label: string; value: number }[] }
 }
 
 const t = (name: string, icon?: string): Tech => ({ name, icon })
@@ -151,24 +155,27 @@ export const PROJECTS: Project[] = [
   {
     id: 'gundam',
     title: 'Project Gundam',
-    subtitle: 'Quadruped robot with on-device object tracking',
+    subtitle: 'Autonomous quadruped surveillance robot',
     category: 'Robotics · Edge AI',
     year: '2026',
     problem:
-      'A four-legged robot that can see a target, decide where to go and walk there on its own, using only the compute it carries: one Raspberry Pi 5 with no GPU and no cloud, built on a student budget.',
+      'CCTV cameras cannot follow a moving target, wheeled robots struggle on uneven ground, and commercial quadrupeds are expensive closed systems. Project Gundam is a four-legged robot that sees a target, decides where to go and walks there on its own, with everything running on one Raspberry Pi 5: no GPU, no cloud and no off-board compute.',
     built: [
-      'A 12-DOF quadruped on an adapted Sesame Robot v117 chassis printed in PETG, with a custom top plate designed in Fusion 360.',
-      'On-device YOLO26 nano object detection at 320×320, running on the Raspberry Pi 5 CPU.',
-      'A tracker that turns detections into LEFT / RIGHT / FWD / STOP / IDLE decisions and drives a creep gait.',
-      'A Flask web console with a live MJPEG feed, tuning sliders, stand-pose calibration and a gait phase lab.'
+      'A 12-DOF quadruped (3 joints per leg) on an adapted Sesame Robot v117 frame printed in PETG, with a custom top plate holding the Pi 5, the PCA9685 servo driver and the camera.',
+      'On-device YOLO26 nano object detection at 320×320 on the Pi 5 CPU, drawn live onto an MJPEG video stream.',
+      'An autonomous follow mode that turns detections into LEFT / RIGHT / FWD / STOP / IDLE commands and drives a statically stable creep gait.',
+      'A KY-008 laser (650 nm) on GPIO for marking the tracked target.',
+      'A Flask web console with the live stream, telemetry, detection tuning, an autonomous-follow toggle and manual gait controls.'
     ],
     results: [
-      '14.2–15.1 FPS detection on the Pi, up from 5.7–7 FPS in earlier builds, with no cloud inference.',
+      'A full perception-to-action loop on a single Raspberry Pi 5, with no GPU and no cloud.',
+      'Real-time detection at 7–15 FPS: 14.2–15.1 FPS once warmed up, up from 5.7–7 FPS on a cold start.',
+      'Statically stable creep walking, with one thread owning the servo bus and servo torque released safely on exit.',
       'Hardware under Rs 35,000, funded by the MSRIT Student Project Seed Grant.'
     ],
     tech: [t('Raspberry Pi 5', 'raspberrypi'), t('YOLO', 'yolo'), t('Flask', 'flask'), t('PCA9685')],
     stack: [
-      { layer: 'Hardware', items: [t('Raspberry Pi 5', 'raspberrypi'), t('PCA9685'), t('MG90S servos'), t('Pi Camera Module 3'), t('3S LiPo')] },
+      { layer: 'Hardware', items: [t('Raspberry Pi 5', 'raspberrypi'), t('PCA9685'), t('MG90S servos'), t('Pi Camera Module 3'), t('KY-008 laser'), t('3S LiPo')] },
       { layer: 'Vision', items: [t('YOLO26 nano', 'yolo'), t('Ultralytics'), t('PyTorch (CPU)', 'pytorch'), t('OpenCV', 'opencv'), t('picamera2')] },
       { layer: 'Control', items: [t('Python 3.13', 'python'), t('Adafruit ServoKit'), t('Flask 3.1', 'flask')] },
       { layer: 'Design', items: [t('Fusion 360', 'autodesk'), t('PrusaSlicer'), t('PETG')] }
@@ -178,65 +185,99 @@ export const PROJECTS: Project[] = [
       guide: 'Dr. Rakesh Kalshetty',
       context: 'CSE (Cyber Security) project, MSRIT, 2025–26'
     },
+    image: {
+      src: '/gundam-robot.webp',
+      alt: 'The Project Gundam robot on a desk: four orange 3D-printed legs, a grey frame holding the Raspberry Pi 5 and servo driver, and the camera on its ribbon cable at the front.',
+      width: 1440,
+      height: 1310
+    },
+    gallery: [
+      {
+        src: '/gundam-architecture.webp',
+        alt: 'Project Gundam architecture in three layers. Power: a 3S LiPo feeds an XL4015 servo rail, and an AC adapter powers the Pi 5. Hardware: the Pi 5 drives the PCA9685 over I2C, which drives 12 MG90S servos by PWM; the IMX708 camera connects over CSI and the KY-008 laser over GPIO. Software: a vision worker, a gait worker and a Flask server share state, and a browser connects over HTTP.',
+        width: 1339,
+        height: 1146,
+        caption: 'System architecture: power, hardware and software layers'
+      }
+    ],
     specs: [
       { label: 'Legs', value: '4 × 3 joints (12-DOF)' },
       { label: 'Compute', value: 'Raspberry Pi 5, 4 GB' },
       { label: 'Detector', value: 'YOLO26 nano, 320 px' },
-      { label: 'Speed', value: '14.2–15.1 FPS' },
+      { label: 'Speed', value: '7–15 FPS' },
       { label: 'Cost', value: 'Under Rs 35,000' }
     ],
     sections: [
       {
         title: 'Hardware',
         items: [
-          '12 MG90S servos driven by a PCA9685 PWM board over I2C at 50 Hz. Channels 0–11 run hip yaw, hip pitch and knee on each leg; 12–15 are kept free for a pan-tilt gimbal and a laser.',
-          'A 3S 2200 mAh LiPo feeds two XL4015 buck converters: 5.5 V for the servo rail and 5.15 V for the Pi, so 3–4 A servo spikes cannot brown out the computer.',
-          'A Pi Camera Module 3 Wide (IMX708, 120° field of view) as the only sensor.',
-          'Bring-up found an unbridged V+ trace on the PCA9685 board, fixed with a soldered jumper.'
+          'Sesame v117 PETG frame with a custom top plate hosting the Pi 5, the PCA9685 and the IMX708 camera (Pi Camera Module 3 Wide, 120° field of view).',
+          '12 MG90S servos on a PCA9685 16-channel PWM driver (I2C address 0x40, 50 Hz).',
+          'An XL4015 buck converter steps the 3S LiPo down to a 5.5 V servo rail; the Pi runs from its own AC adapter, so servo current spikes never reach the logic supply.'
         ]
       },
       {
-        title: 'Gait engine',
+        title: 'Gait module',
         items: [
-          'A calibrated stand pose, with every joint clamped to 40°–140° so a bad command cannot strain a servo.',
-          'Joints ramp one degree per tick for smooth motion, with per-leg direction flags for lift and swing.',
-          'A creep walk that moves one leg at a time in the order 1, 4, 2, 3 and settles 0.3 s between steps, plus turning in place.',
-          'Servo torque is released whenever the program exits.'
+          'Per-channel stand-pose calibration, with every joint clamped to 40°–140°.',
+          'Smooth movement that ramps every joint one degree per tick.',
+          'A creep walk in leg order 1 → 4 → 2 → 3: one leg swings while three hold the body, so it stays statically stable.',
+          'Servo torque is released automatically when the program exits.'
         ]
       },
       {
-        title: 'Tracking logic',
+        title: 'Vision',
         items: [
-          'Each decision comes from a one-second sliding window of detections, not a single frame.',
-          'How fast the target moves sideways takes priority over where it sits; a target that fills more than 22% of the frame means stop, under 4% means walk closer.',
-          'A centre dead band keeps the robot from twitching left and right at a target straight ahead.'
+          'Picamera2 captures 640×480 frames in about 5 ms.',
+          'YOLO26 nano runs at 320×320 in 65–130 ms per frame on the Pi 5 CPU, 43% faster than YOLOv8, and recognises the 80 COCO classes.',
+          'OpenCV draws the bounding boxes onto the live MJPEG stream.'
         ]
       },
       {
-        title: 'Software',
+        title: 'Autonomous follow',
         items: [
-          'Three threads: the Flask server, a vision worker, and a gait worker that is the only thread allowed to talk to the servo board.',
-          'Commands are debounced for 0.5 s and refused while a move is running: the API answers 202 when it accepts one and 409 when the robot is busy.',
-          'Runs on Raspberry Pi OS with Python 3.13, PyTorch on the CPU, Ultralytics, OpenCV and picamera2.'
+          'A one-second sliding window tracks how fast the target moves sideways and how much of the frame it fills.',
+          'Area over 22% → STOP. Sideways speed over 60 px/s → LEFT or RIGHT. More than 18% off-centre → LEFT or RIGHT. Under 4% and centred → FWD. Otherwise IDLE.',
+          'A single gait worker thread owns every servo-driver write, and a 0.5 s debounce stops commands from piling up.'
         ]
       },
       {
-        title: 'Next steps',
+        title: 'Web console',
         items: [
-          'Add the pan-tilt gimbal and an MPU-6500 IMU for balance.',
-          'Export the model to NCNN for faster inference on the Pi.',
-          'A smoother turning gait and an encrypted WebSocket control channel.'
+          'Live MJPEG stream with JSON telemetry: FPS, inference time and CPU temperature.',
+          'Sliders for detection confidence, overlap (IoU) and image size, plus the autonomous-follow toggle.',
+          'Manual gait controls, a stand-pose calibration panel and a gait phase lab.'
+        ]
+      },
+      {
+        title: 'Future scope',
+        items: [
+          'Pan-tilt gimbal, IMU integration, NCNN inference, secure WebSocket control, multi-robot coordination, dynamic balance and reinforcement learning.'
         ]
       }
     ],
     measured: [
-      { label: 'Detection rate', value: '14.2–15.1 FPS' },
-      { label: 'Inference per frame', value: '64–66 ms' },
+      { label: 'Detection rate', value: '7–15 FPS (14.2–15.1 warm, 5.7–7 cold)' },
+      { label: 'Inference per frame', value: '65–130 ms (64–66 ms warm)' },
       { label: 'Frame to decision', value: 'About 85–150 ms' },
+      { label: 'Tracker decision', value: 'Under 5 ms' },
       { label: 'CPU temperature', value: '50–58 °C' },
       { label: 'One walk cycle', value: 'About 5 s' },
-      { label: 'Battery life', value: 'About 30 min of on-and-off walking' }
-    ]
+      { label: 'Battery life', value: '30 min or more of on-and-off walking' }
+    ],
+    chart: {
+      title: 'Tracker decisions',
+      note: 'Share of 1,000 frames',
+      items: [
+        { label: 'IDLE', value: 33.0 },
+        { label: 'RIGHT · velocity', value: 17.5 },
+        { label: 'LEFT · velocity', value: 16.2 },
+        { label: 'FWD', value: 12.4 },
+        { label: 'RIGHT · position', value: 8.5 },
+        { label: 'LEFT · position', value: 7.8 },
+        { label: 'STOP', value: 4.6 }
+      ]
+    }
   },
   {
     id: 'medbot',

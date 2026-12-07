@@ -3458,3 +3458,79 @@ button.ink-btn {
   color: var(--text);
   font-variant-numeric: tabular-nums;
 }
+
+.file-figure {
+  display: grid;
+  gap: 12px;
+}
+
+.file-figure img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line-2);
+}
+
+.file-figure figcaption {
+  color: var(--dim);
+}
+
+.bars {
+  max-width: 720px;
+  margin-top: 32px;
+}
+
+.bars-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--line-2);
+  font: 500 11px/1.6 var(--font-code);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.bars-title {
+  color: var(--accent);
+}
+
+.bars-note {
+  color: var(--dim);
+}
+
+.bars-list {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+}
+
+.bars-row {
+  display: grid;
+  grid-template-columns: minmax(96px, 150px) minmax(0, 1fr) 52px;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.bars-label {
+  color: var(--muted);
+}
+
+.bars-track {
+  height: 10px;
+  background: var(--bg-3);
+}
+
+.bars-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.bars-value {
+  text-align: right;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
