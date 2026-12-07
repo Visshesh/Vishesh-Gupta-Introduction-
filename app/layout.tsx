@@ -1,14 +1,27 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, JetBrains_Mono, Playfair_Display } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
 
-const inter = Inter({ variable: '--font-inter', subsets: ['latin'], display: 'swap' })
-const mono = JetBrains_Mono({ variable: '--font-mono', subsets: ['latin'], weight: ['400', '500'], display: 'swap' })
-const display = Playfair_Display({
+// The fonts are stored in app/fonts (latin subset, variable weights from Google Fonts, SIL Open Font
+// License), so a build never depends on reaching Google
+const inter = localFont({
+  src: './fonts/inter-latin.woff2',
+  weight: '100 900',
+  variable: '--font-inter',
+  display: 'swap'
+})
+const mono = localFont({
+  src: './fonts/jetbrains-mono-latin.woff2',
+  weight: '100 800',
+  variable: '--font-mono',
+  display: 'swap'
+})
+const display = localFont({
+  src: [
+    { path: './fonts/playfair-display-latin.woff2', weight: '400 900', style: 'normal' },
+    { path: './fonts/playfair-display-italic-latin.woff2', weight: '400 900', style: 'italic' }
+  ],
   variable: '--font-display',
-  subsets: ['latin'],
-  weight: ['400', '700', '900'],
-  style: ['normal', 'italic'],
   display: 'swap'
 })
 
