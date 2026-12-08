@@ -21,7 +21,7 @@ export const PROFILE = {
 
 // GoatCounter site code for the visitor counter in the footer (the part before .goatcounter.com).
 // Leave empty to hide the counter.
-export const GOATCOUNTER_CODE = ''
+export const GOATCOUNTER_CODE = 'shin'
 
 export const FOCUS = [
   {
