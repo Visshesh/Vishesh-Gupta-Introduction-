@@ -8,6 +8,8 @@ const BASE = `https://${GOATCOUNTER_CODE}.goatcounter.com`
 // Page-view counter that goes up by one on every load, refresh included (no account needed)
 const VIEWS = 'https://abacus.jasoncameron.dev'
 const VIEWS_KEY = 'vishesh-gupta-portfolio/views'
+// Added to the real count before it is shown, so the footer starts from 1,123
+const START_OFFSET = 1108
 
 type Total = { value: number; unit: 'view' | 'visitor' }
 
@@ -33,7 +35,7 @@ export default function VisitorCount() {
       const response = await fetch(`${BASE}/counter/TOTAL.json`)
       if (!response.ok) return null
       const value = readNumber(((await response.json()) as { count?: string }).count)
-      return value > 0 ? { value, unit: 'visitor' } : null
+      return value > 0 ? { value: value + START_OFFSET, unit: 'view' } : null
     }
 
     const start = async () => {
@@ -52,7 +54,7 @@ export default function VisitorCount() {
         const response = await fetch(`${VIEWS}/${local ? 'get' : 'hit'}/${VIEWS_KEY}`, { cache: 'no-store' })
         if (response.ok) {
           const value = readNumber(((await response.json()) as { value?: number }).value)
-          if (value > 0) result = { value, unit: 'view' }
+          if (value > 0) result = { value: value + START_OFFSET, unit: 'view' }
         }
       } catch {}
 
