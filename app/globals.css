@@ -21,6 +21,7 @@
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-display), 'Times New Roman', serif;
+  --font-serif-italic: var(--font-display-italic), 'Times New Roman', serif;
   --font-code: var(--font-mono), ui-monospace, 'Cascadia Mono', monospace;
 
   --header-h: 64px;
@@ -1172,6 +1173,14 @@ a {
   border-top: 1px solid var(--line);
 }
 
+/* Sections below the first screen are only laid out and drawn as they come near the viewport, so the first frame
+   (and a phone's first paint) only has to deal with the hero. The browser remembers each size once seen. */
+.section,
+.footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
 .sec-head {
   margin-bottom: clamp(36px, 5vw, 64px);
 }
@@ -1202,6 +1211,7 @@ a {
 }
 
 .sec-title em {
+  font-family: var(--font-serif-italic);
   font-style: italic;
   color: var(--accent);
 }
@@ -1238,6 +1248,7 @@ a {
 }
 
 .profile-text em {
+  font-family: var(--font-serif-italic);
   color: var(--accent);
 }
 
@@ -1789,6 +1800,7 @@ a {
 }
 
 .entry-at {
+  font-family: var(--font-serif-italic);
   color: var(--muted);
   font-style: italic;
 }
@@ -2095,12 +2107,26 @@ a {
 
 .loader-w1 {
   color: var(--accent);
-  animation: word-in 0.8s var(--ease) 0.05s backwards;
+  animation: loader-rise 0.8s var(--ease) 0.05s backwards;
 }
 
 .loader-w2 {
   color: var(--text);
-  animation: word-in 0.8s var(--ease) 0.2s backwards;
+  animation: loader-rise 0.8s var(--ease) 0.2s backwards;
+}
+
+/* Like word-in, but the top of each word already shows on the first frame, so phones count the name as on screen
+   straight away instead of when it has fully risen */
+@keyframes loader-rise {
+  from {
+    clip-path: inset(0 0 62% 0);
+    transform: translateY(38%);
+  }
+
+  to {
+    clip-path: inset(0 0 -20% 0);
+    transform: none;
+  }
 }
 
 /* The outline is always there; the solid copy fills in from the left as the split travels */
@@ -3414,6 +3440,7 @@ button.ink-btn {
 }
 
 .contact-title em {
+  font-family: var(--font-serif-italic);
   color: var(--accent);
 }
 
@@ -3591,4 +3618,22 @@ button.ink-btn {
   .hero-ink {
     animation: fade 0.9s var(--ease) 0s backwards;
   }
+}
+
+/* ------------------------------------------------------------------ Skill filter transition */
+
+/* While a filter changes, each chip is its own view-transition layer: the ones that stay glide, the rest fade */
+.skill-grid.is-moving .skill {
+  view-transition-name: var(--vt);
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.32s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* The rest of the page stays put rather than cross-fading */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
 }

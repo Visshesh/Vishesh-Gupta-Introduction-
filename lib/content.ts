@@ -149,7 +149,7 @@ export const PROJECTS: Project[] = [
     stack: VEYRA_STACK,
     note: 'Source code and deployment are private.',
     image: {
-      src: '/veyra-home.jpg',
+      src: '/veyra-home.webp',
       alt: 'Veyra AI homepage on desktop: a dark interface introducing the AI workspace.',
       width: 1440,
       height: 900

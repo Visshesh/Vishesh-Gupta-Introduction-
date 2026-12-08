@@ -5,6 +5,9 @@ import { InkButton } from './InkButton'
 
 const PORTRAIT = {
   src: '/portrait.webp',
+  // Phones get the 760px copy; the figure is about min(96vw, 52svh) wide there and up to 770px on wide screens
+  srcSet: '/portrait-760.webp 760w, /portrait.webp 945w',
+  sizes: '(min-width: 1024px) min(60vw, 770px), min(96vw, 52svh)',
   alt: 'Vishesh Gupta smiling, wearing glasses, a navy two-piece suit, light blue shirt and a brown checked tie.',
   width: 945,
   height: 1204
@@ -97,6 +100,8 @@ export default function Hero() {
           <img
             className='hero-portrait'
             src={PORTRAIT.src}
+            srcSet={PORTRAIT.srcSet}
+            sizes={PORTRAIT.sizes}
             alt={PORTRAIT.alt}
             width={PORTRAIT.width}
             height={PORTRAIT.height}

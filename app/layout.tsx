@@ -17,12 +17,19 @@ const mono = localFont({
   display: 'swap'
 })
 const display = localFont({
-  src: [
-    { path: './fonts/playfair-display-latin.woff2', weight: '400 900', style: 'normal' },
-    { path: './fonts/playfair-display-italic-latin.woff2', weight: '400 900', style: 'italic' }
-  ],
+  src: './fonts/playfair-display-latin.woff2',
+  weight: '400 900',
   variable: '--font-display',
   display: 'swap'
+})
+// The italic only appears below the first screen, so it is not preloaded: it loads when that text is first drawn
+const displayItalic = localFont({
+  src: './fonts/playfair-display-italic-latin.woff2',
+  weight: '400 900',
+  style: 'italic',
+  variable: '--font-display-italic',
+  display: 'swap',
+  preload: false
 })
 
 export const metadata: Metadata = {
@@ -47,7 +54,7 @@ export const viewport: Viewport = { themeColor: '#0b1426', colorScheme: 'dark' }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang='en' className={`${inter.variable} ${mono.variable} ${display.variable}`} suppressHydrationWarning>
+    <html lang='en' className={`${inter.variable} ${mono.variable} ${display.variable} ${displayItalic.variable}`} suppressHydrationWarning>
       <head>
         {/* Marks that scripts run, so reveals only hide content when they can also show it. It also turns on
             the loading screen, except under reduced motion or for a link to a section, and always lifts it
