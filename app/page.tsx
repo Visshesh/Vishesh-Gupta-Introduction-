@@ -7,6 +7,7 @@ import Loader from '@/components/Loader'
 import Projects from '@/components/Projects'
 import Reveal from '@/components/Reveal'
 import Skills from '@/components/Skills'
+import VisitorCount from '@/components/VisitorCount'
 import { InkButton } from '@/components/InkButton'
 import { TechIcon } from '@/components/TechIcon'
 import { CERTIFICATIONS, EDUCATION, EXPERIENCE, FOCUS, PROFILE, PROJECTS } from '@/lib/content'
@@ -245,6 +246,7 @@ export default function Home() {
           <div className='footer-row'>
             <p className='label'>© 2026 Vishesh Gupta · Bengaluru, India</p>
             <p className='label'>Built with Next.js · React · Tailwind CSS · Motion</p>
+            <VisitorCount />
             <a href='#top' className='u-link label'>
               Back to top ↑
             </a>

@@ -19,6 +19,10 @@ export const PROFILE = {
     'Computer Science engineer specialising in Cyber Security at MS Ramaiah Institute of Technology. I build agentic AI systems, full-stack web applications and security tooling.'
 }
 
+// GoatCounter site code for the visitor counter in the footer (the part before .goatcounter.com).
+// Leave empty to hide the counter.
+export const GOATCOUNTER_CODE = ''
+
 export const FOCUS = [
   {
     title: 'Agentic AI & LLMs',
