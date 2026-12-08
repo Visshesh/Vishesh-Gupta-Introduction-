@@ -33,6 +33,8 @@ const displayItalic = localFont({
 })
 
 export const metadata: Metadata = {
+  // The site's public address, used to build full links for social previews
+  metadataBase: new URL('https://vishesh-gupta-dev.vercel.app'),
   title: 'Vishesh Gupta — Applied AI, Full-stack Development, Cybersecurity',
   description:
     'Portfolio of Vishesh Gupta, Computer Science (Cyber Security) engineer at MS Ramaiah Institute of Technology: agentic AI systems, full-stack applications and security tooling.',
