@@ -101,7 +101,10 @@ export default function Home() {
             </div>
             {EXPERIENCE.map(job => (
               <article key={job.org} className='entry reveal'>
-                <p className='entry-when label'>{job.dates}</p>
+                <div className='entry-side'>
+                  <p className='entry-when label'>{job.dates}</p>
+                  {job.photo && <TeamPhoto photo={job.photo} />}
+                </div>
                 <div className='entry-main'>
                   <h3 className='entry-title'>
                     {job.role} <span className='entry-at'>— {job.org}</span>
@@ -111,7 +114,6 @@ export default function Home() {
                       <li key={point}>{point}</li>
                     ))}
                   </ul>
-                  {job.photo && <TeamPhoto photo={job.photo} />}
                 </div>
               </article>
             ))}

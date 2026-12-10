@@ -477,7 +477,7 @@ export const EXPERIENCE = [
       'A tamper-evident change history and audit trail, CI running Ruff, mypy, pytest, ESLint, tsc and Vitest, and deployment on Vercel and Render.'
     ],
     photo: {
-      thumb: '/zool-team-880.webp',
+      thumb: '/zool-team-480.webp',
       full: '/zool-team.webp',
       width: 1400,
       height: 938,
