@@ -92,9 +92,16 @@ export default function VisitorCount() {
     }
 
     let frame = 0
+    let settle = 0
     const observer = new IntersectionObserver(entries => {
       if (!entries.some(entry => entry.isIntersecting)) return
       observer.disconnect()
+
+      // If the browser pauses animation frames (battery saver, background tab), still land on the real number
+      settle = window.setTimeout(() => {
+        cancelAnimationFrame(frame)
+        setShown(total.value)
+      }, 1800)
 
       const began = performance.now()
       const duration = 1400
@@ -111,6 +118,7 @@ export default function VisitorCount() {
     return () => {
       observer.disconnect()
       cancelAnimationFrame(frame)
+      window.clearTimeout(settle)
     }
   }, [total])
 
