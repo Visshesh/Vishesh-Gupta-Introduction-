@@ -475,7 +475,15 @@ export const EXPERIENCE = [
       'Real-time project boards over WebSockets, with presence, conflict handling and offline replay.',
       'Durable LangGraph workflows that pause for human approval, and prompt-injection protection so document text can never grant tool access.',
       'A tamper-evident change history and audit trail, CI running Ruff, mypy, pytest, ESLint, tsc and Vitest, and deployment on Vercel and Render.'
-    ]
+    ],
+    photo: {
+      thumb: '/zool-team-880.webp',
+      full: '/zool-team.webp',
+      width: 1400,
+      height: 938,
+      alt: 'The Zool Tech Solutions team, eighteen people standing in front of an ivy-covered wall with the Area83 sign',
+      caption: 'The Zool Tech Solutions team at Area83'
+    }
   },
   {
     role: 'AI/ML Intern',

@@ -7,6 +7,7 @@ import Loader from '@/components/Loader'
 import Projects from '@/components/Projects'
 import Reveal from '@/components/Reveal'
 import Skills from '@/components/Skills'
+import TeamPhoto from '@/components/TeamPhoto'
 import VisitorCount from '@/components/VisitorCount'
 import { InkButton } from '@/components/InkButton'
 import { TechIcon } from '@/components/TechIcon'
@@ -110,6 +111,7 @@ export default function Home() {
                       <li key={point}>{point}</li>
                     ))}
                   </ul>
+                  {job.photo && <TeamPhoto photo={job.photo} />}
                 </div>
               </article>
             ))}
