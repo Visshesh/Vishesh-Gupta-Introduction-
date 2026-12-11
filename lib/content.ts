@@ -479,9 +479,9 @@ export const EXPERIENCE = [
     photo: {
       thumb: '/zool-team-480.webp',
       full: '/zool-team.webp',
-      width: 1280,
-      height: 960,
-      alt: 'The Zool Tech Solutions team, eighteen people standing in front of an ivy-covered wall with the Area83 sign',
+      width: 1152,
+      height: 863,
+      alt: 'The Zool Tech Solutions team standing in front of an ivy-covered wall with the Area83 sign',
       caption: 'The Zool Tech Solutions team at Area83'
     }
   },
