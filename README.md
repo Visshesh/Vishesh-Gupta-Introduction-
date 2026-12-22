@@ -1,6 +1,6 @@
 # Vishesh Gupta: Portfolio
 
-My personal portfolio site. I'm a Computer Science engineer specialising in Cyber Security at MS Ramaiah Institute of Technology, Bengaluru. I build agentic AI systems, full-stack web applications and security tooling.
+My personal portfolio site. I'm a Full-Stack Developer Intern at Zool Tech Solutions and a Computer Science (Cyber Security) graduate of MS Ramaiah Institute of Technology, Bengaluru. I build agentic AI systems, full-stack web applications and security tooling.
 
 The site is a single long page with a dark, technical look. It is built with Next.js and exported as plain static files, so it can be hosted anywhere.
 

@@ -1,0 +1,11 @@
+@font-face{font-family:Inter;src:url(../../app/fonts/inter-latin.woff2);font-weight:100 900}
+@font-face{font-family:Mono;src:url(../../app/fonts/jetbrains-mono-latin.woff2);font-weight:100 800}
+@font-face{font-family:Display;src:url(../../app/fonts/playfair-display-latin.woff2);font-weight:400 900}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;height:900px;overflow:hidden;background:#0b1426;color:#eef2f6;font:15px/1.5 Inter}
+.mono{font-family:Mono}.muted{color:#a9b6c8}.accent{color:#3df5a6}
+.tag{font:600 13px/1 Mono;letter-spacing:.1em;text-transform:uppercase;color:#0b1426;background:#3df5a6;padding:9px 14px;text-align:center}
+.lab{font:500 12px/1.4 Mono;letter-spacing:.1em;text-transform:uppercase;color:#a9b6c8}
+.main{position:absolute;left:410px;width:620px;top:0;height:900px}
+.side{position:absolute;top:0;height:900px;width:410px;padding:44px 32px}
+.l{left:0}.r{right:0}

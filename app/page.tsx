@@ -227,8 +227,8 @@ export default function Home() {
               <em>in mind?</em>
             </h2>
             <p className='contact-text'>
-              For roles, collaborations or a question about my work, email me or message me on LinkedIn. My code lives on
-              GitHub.
+              For roles, collaborations or a question about my work, email me or message me on LinkedIn. Most of my
+              code is in private repositories, so ask if you would like a walkthrough.
             </p>
             <a href={PROFILE.gmail} target='_blank' rel='noreferrer' className='contact-email u-link'>
               {PROFILE.email}

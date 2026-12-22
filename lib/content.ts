@@ -1,7 +1,8 @@
 // All copy on the site. Sources: the October 2026 resume (education, experience,
 // skills, four of the projects), the Veyra AI README plus its stack table, and the
 // Project Gundam report and write-up (hardware, software, measured results), and the MedBot README
-// and architecture diagram.
+// and architecture diagram. The "Background" and "Ideas for a next version" sections are general reading with their
+// sources linked, not claims about what was built. The chat and scanner pictures are mock-ups (scripts/visuals) and say so.
 // Nothing here should be added unless it can be traced to one of those.
 
 export const PROFILE = {
@@ -16,7 +17,7 @@ export const PROFILE = {
   gmail: 'https://mail.google.com/mail/?view=cm&fs=1&to=visheshgupta1214@gmail.com',
   resume: '/vishesh-gupta-resume.pdf',
   summary:
-    'Computer Science engineer specialising in Cyber Security at MS Ramaiah Institute of Technology. I build agentic AI systems, full-stack web applications and security tooling.'
+    'Full-Stack Developer Intern at Zool Tech Solutions and a Computer Science (Cyber Security) graduate of MS Ramaiah Institute of Technology. I build agentic AI systems, full-stack web applications and security tooling.'
 }
 
 // GoatCounter site code for the visitor counter in the footer (the part before .goatcounter.com).
@@ -51,14 +52,14 @@ export type Project = {
   stack?: StackRow[]
   note?: string
   // A diagram shows in the project file but not as card art, where only its empty corner would show
-  image?: { src: string; alt: string; width: number; height: number; diagram?: boolean }
+  image?: { src: string; alt: string; width: number; height: number; diagram?: boolean; caption?: string }
   featured?: boolean
   /** A team project names everyone, so "What I built" becomes "What we built" */
   team?: { members: string[]; guide?: string; context?: string }
   /** Headline numbers for the file's side panel */
   specs?: { label: string; value: string }[]
   /** Deeper write-up sections shown after "What we built" */
-  sections?: { title: string; items: string[] }[]
+  sections?: { title: string; items: string[]; sources?: { label: string; href: string }[] }[]
   /** A table of measured figures */
   measured?: { label: string; value: string }[]
   /** Extra figures shown in the project file, such as an architecture diagram */
@@ -302,7 +303,7 @@ export const PROJECTS: Project[] = [
     ],
     results: [
       'Cut estimated physician review time by 35%.',
-      'Awarded Best Technical Project at the MSRIT hackathon (2024).'
+      'Awarded Best Technical Project at the MSRIT hackathon.'
     ],
     tech: [t('Python', 'python'), t('Hugging Face Transformers', 'huggingface'), t('spaCy', 'spacy'), t('Flask', 'flask'), t('LangChain', 'langchain')],
     image: {
@@ -371,6 +372,35 @@ export const PROJECTS: Project[] = [
       t('Redis', 'redis'),
       t('Docker', 'docker'),
       t('GitHub Actions', 'githubactions')
+    ],
+    image: {
+      src: '/chat-sample.webp',
+      alt: 'Mock-up of the chat, marked as sample data: an analyst asks which orders over ₹10,000 are unpaid, the assistant queries the database inside the conversation and lists three orders, then narrows the list when asked a follow-up.',
+      width: 1440,
+      height: 900,
+      caption: 'Illustrative mock-up. The people, orders and amounts are made up.'
+    },
+    sections: [
+      {
+        title: 'Background: securing AI chat',
+        items: [
+          'Prompt injection is the first entry in the OWASP Top 10 for LLM applications (2025): text in a prompt or a document can change what the model does.',
+          'OWASP recommends least privilege: give the model only the access its task needs, and handle sensitive functions in code instead of handing them to the model.',
+          'Permission checks belong in the systems behind the model, running as the signed-in user. The model should never decide what is allowed.'
+        ],
+        sources: [
+          { label: 'OWASP LLM01: Prompt Injection', href: 'https://genai.owasp.org/llmrisk/llm01-prompt-injection/' },
+          { label: 'OWASP LLM06: Excessive Agency', href: 'https://genai.owasp.org/llmrisk/llm062025-excessive-agency/' }
+        ]
+      },
+      {
+        title: 'Ideas for a next version',
+        items: [
+          'A set of known injection prompts that runs in CI, so a change that weakens a guard fails the build.',
+          'Per-user token budgets, to cap cost and abuse.',
+          'Human approval before any action that writes data.'
+        ]
+      }
     ]
   },
   {
@@ -381,7 +411,37 @@ export const PROJECTS: Project[] = [
     problem: 'Manual vulnerability assessment across many hosts is slow and hard to prioritise.',
     built: ['Automated multi-host, CVE-prioritised scanning.', 'CVSS-scored PDF reporting.'],
     results: ['Reduced manual assessment workload by 50%.'],
-    tech: [t('Python', 'python'), t('Nmap'), t('Nessus API'), t('PDF Reporting')]
+    tech: [t('Python', 'python'), t('Nmap'), t('Nessus API'), t('PDF Reporting')],
+    image: {
+      src: '/scanner-sample.webp',
+      alt: 'Mock-up of a vulnerability report, marked as sample data: six findings on five hosts, ordered by CVSS score from Log4Shell at 10.0 down to the SSH Terrapin attack at 5.9.',
+      width: 1440,
+      height: 900,
+      caption: 'Illustrative sample report. The hosts are made up; the CVEs and CVSS scores are real (NVD).'
+    },
+    sections: [
+      {
+        title: 'Background: which findings to fix first',
+        items: [
+          'CVSS v3.1 rates severity from 0 to 10: Low up to 3.9, Medium up to 6.9, High up to 8.9 and Critical from 9.0.',
+          'Severity is not the same as risk. CISA’s Known Exploited Vulnerabilities (KEV) catalogue lists flaws that attackers have already used.',
+          'EPSS estimates the probability that a CVE will be exploited in the next 30 days, and is updated daily.'
+        ],
+        sources: [
+          { label: 'FIRST: CVSS v3.1', href: 'https://www.first.org/cvss/v3-1/specification-document' },
+          { label: 'CISA: KEV catalogue', href: 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog' },
+          { label: 'FIRST: EPSS', href: 'https://www.first.org/epss/' }
+        ]
+      },
+      {
+        title: 'Ideas for a next version',
+        items: [
+          'Add KEV and EPSS to the ranking, so flaws under active attack rise above ones that only score high.',
+          'Compare each scan with the last one to show what is new, fixed or still open.',
+          'Export findings as tickets with an owner and a due date.'
+        ]
+      }
+    ]
   }
 ]
 
@@ -512,7 +572,7 @@ export const EDUCATION = {
   place: 'Bengaluru, India',
   degree: 'Bachelor of Engineering in Computer Science',
   specialisation: 'Cyber Security Specialization',
-  graduation: 'Graduation: July 2026'
+  graduation: 'Graduated July 2026'
 }
 
 // Taken from the certificates themselves

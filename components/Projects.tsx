@@ -75,6 +75,21 @@ function MeasuredTable({ project }: { project: Project }) {
   )
 }
 
+function Sources({ sources }: { sources?: { label: string; href: string }[] }) {
+  if (!sources) return null
+
+  return (
+    <p className='sources label'>
+      Sources:{' '}
+      {sources.map(source => (
+        <a key={source.href} href={source.href} target='_blank' rel='noreferrer' className='u-link'>
+          {source.label} ↗
+        </a>
+      ))}
+    </p>
+  )
+}
+
 function Gallery({ project }: { project: Project }) {
   if (!project.gallery) return null
 
@@ -132,7 +147,7 @@ function ProjectBody({ project }: { project: Project }) {
             loading='lazy'
             decoding='async'
           />
-          {project.note && <figcaption className='label'>{project.note}</figcaption>}
+          {(project.image.caption ?? project.note) && <figcaption className='label'>{project.image.caption ?? project.note}</figcaption>}
         </figure>
       )}
 
@@ -154,6 +169,7 @@ function ProjectBody({ project }: { project: Project }) {
                 <li key={item}>{item}</li>
               ))}
             </ul>
+            <Sources sources={section.sources} />
           </Detail>
         ))}
         {project.measured && (
@@ -350,6 +366,7 @@ function ProjectFile({ project, index, phase }: { project: Project; index: numbe
             {project.image && (
               <figure className='file-shot'>
                 <img src={project.image.src} alt={project.image.alt} width={project.image.width} height={project.image.height} loading='lazy' decoding='async' />
+                {project.image.caption && <figcaption className='label'>{project.image.caption}</figcaption>}
               </figure>
             )}
 
@@ -378,6 +395,7 @@ function ProjectFile({ project, index, phase }: { project: Project; index: numbe
                         <li key={item}>{item}</li>
                       ))}
                     </ul>
+                    <Sources sources={section.sources} />
                   </section>
                 ))}
               </div>

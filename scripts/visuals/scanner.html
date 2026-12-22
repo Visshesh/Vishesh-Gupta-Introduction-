@@ -1,0 +1,49 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=base.css>
+<style>
+.main{border:solid #ffffff1f;border-width:0 1px;background:#101c33;padding:0 34px}
+.main .tag{margin:64px -34px 0}
+h1{font:500 34px/1.1 Display;margin:30px 0 6px}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 24px}
+.sum div{border:1px solid #ffffff26;padding:12px 14px}.sum b{display:block;font:700 30px/1.1 Inter}
+table{width:100%;border-collapse:collapse}td{padding:11px 0;border-top:1px solid #ffffff26;vertical-align:middle}
+td:first-child{width:78px}.s{display:inline-block;width:58px;text-align:center;font:700 17px/34px Mono;color:#fff}
+.c{background:#b3261e}.h{background:#c2560c}.m{background:#856404}
+td b{display:block;font-size:15.5px}td small{font:500 12px Mono;color:#a9b6c8}td:last-child{text-align:right;font:500 13px Mono}
+pre{font:500 13px/1.75 Mono;color:#a9b6c8;margin-top:18px;white-space:pre}pre b{color:#3df5a6;font-weight:500}
+.bar{display:grid;grid-template-columns:84px 1fr 22px;gap:12px;align-items:center;margin-top:16px;font:500 13px Mono}.bar i{height:12px;display:block}
+.host{display:flex;justify-content:space-between;border-top:1px solid #ffffff1f;padding:11px 0;font:500 13px Mono}
+</style>
+<div class="side l"><p class=lab>Scan log</p><pre><b>$</b> nmap -sV 192.0.2.0/24
+
+<b>192.0.2.10</b>  web-01
+  22/tcp   ssh    OpenSSH 9.3
+  80/tcp   http   Apache 2.4.49
+<b>192.0.2.24</b>  app-02
+  8080/tcp http   Log4j 2.14.1 *
+<b>192.0.2.31</b>  desk-07
+  3389/tcp rdp    Win 7 SP1 *
+<b>192.0.2.40</b>  files-01
+  445/tcp  smb    SMBv1 *
+<b>192.0.2.52</b>  mail-01
+  443/tcp  https  OpenSSL 1.0.1f *
+
+5 hosts up, 6 findings
+
+* version confirmed by
+  the Nessus results</pre></div>
+<div class=main><p class=tag>Sample report · made-up hosts</p>
+<h1>Vulnerability report</h1><p class=lab>Example network · 192.0.2.0/24</p>
+<div class=sum><div><b>6</b>Findings</div><div><b style=color:#ff8078>3</b>Critical</div><div><b style=color:#ff9d4d>2</b>High</div><div><b style=color:#e8c547>1</b>Medium</div></div>
+<table>
+<tr><td><span class="s c">10.0</span><td><b>Log4Shell remote code execution</b><small>CVE-2021-44228</small><td>app-02
+<tr><td><span class="s c">9.8</span><td><b>Apache path traversal</b><small>CVE-2021-41773</small><td>web-01
+<tr><td><span class="s c">9.8</span><td><b>BlueKeep in Remote Desktop</b><small>CVE-2019-0708</small><td>desk-07
+<tr><td><span class="s h">8.8</span><td><b>EternalBlue in SMBv1</b><small>CVE-2017-0144</small><td>files-01
+<tr><td><span class="s h">7.5</span><td><b>Heartbleed in OpenSSL</b><small>CVE-2014-0160</small><td>mail-01
+<tr><td><span class="s m">5.9</span><td><b>Terrapin attack on SSH</b><small>CVE-2023-48795</small><td>web-01
+</table></div>
+<div class="side r"><p class=lab>By severity</p>
+<div class=bar>Critical<i style="background:#ff6b61;width:100%"></i>3</div><div class=bar>High<i style="background:#ff9d4d;width:67%"></i>2</div><div class=bar>Medium<i style="background:#e8c547;width:33%"></i>1</div>
+<p class=lab style="margin:52px 0 14px">Fix first</p>
+<div class=host><span>app-02</span><span class=muted>Update Log4j</span></div><div class=host><span>web-01</span><span class=muted>Update Apache</span></div><div class=host><span>desk-07</span><span class=muted>Patch, close 3389</span></div><div class=host><span>files-01</span><span class=muted>Turn off SMBv1</span></div><div class=host><span>mail-01</span><span class=muted>Update OpenSSL</span></div>
+<p class=muted style="margin-top:44px;font-size:14px">Scores are CVSS v3.1 base scores from the National Vulnerability Database.</p></div>

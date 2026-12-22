@@ -167,7 +167,7 @@ export default function Dossier() {
                   <li>
                     <div className='dossier-item-head'>
                       <h4>{EDUCATION.degree}</h4>
-                      <span className='dossier-when'>{EDUCATION.graduation.replace('Graduation: ', 'Grad. ')}</span>
+                      <span className='dossier-when'>{EDUCATION.graduation.replace('Graduated ', 'Grad. ')}</span>
                     </div>
                     <p className='dossier-org'>{'>> '}{EDUCATION.school}</p>
                     <ul className='dossier-points'>

@@ -3624,6 +3624,20 @@ button.ink-btn {
   height: auto;
 }
 
+.file-shot figcaption {
+  padding: 12px 14px;
+  border-top: 1px solid var(--line);
+}
+
+.sources.label {
+  font-size: 11px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 16px;
+  margin-top: 16px;
+}
+
 /* ------------------------------------------------------------------ Contact */
 
 .contact {
