@@ -1,83 +1,106 @@
-# Vishesh Gupta: Portfolio
+<img src="public/portrait-640.webp" alt="Vishesh Gupta" width="180" align="right">
 
-My personal portfolio site. I'm a Full-Stack Developer Intern at Zool Tech Solutions and a Computer Science (Cyber Security) graduate of MS Ramaiah Institute of Technology, Bengaluru. I build agentic AI systems, full-stack web applications and security tooling.
+# Hi, I'm Vishesh Gupta
 
-The site is a single long page with a dark, technical look. It is built with Next.js and exported as plain static files, so it can be hosted anywhere.
+I'm a **Full-Stack Developer Intern at Zool Tech Solutions** and a Computer Science (Cyber Security) graduate of MS Ramaiah Institute of Technology, based in Bengaluru, India. I build agentic AI systems, full-stack web applications and security tooling.
 
-## What's on the page
+**[Portfolio](https://vishesh-gupta-dev.vercel.app)** · **[Resume (PDF)](public/vishesh-gupta-resume.pdf)** · **[LinkedIn](https://www.linkedin.com/in/vishesh-gupta1214)** · **[Email](mailto:visheshgupta1214@gmail.com)**
 
-| Section | What it shows |
+## What I work on
+
+- **AI agents and LLM apps:** retrieval-augmented generation (RAG), LangGraph workflows, function calling and multi-agent systems.
+- **Full-stack development:** React and Next.js frontends with Python (FastAPI, Flask) or Node.js backends.
+- **Security:** vulnerability scanning, access control, and protecting AI apps from prompt injection.
+
+## Experience
+
+### Full-Stack Developer Intern, Zool Tech Solutions
+*November 2026 – present*
+
+- Building a secure AI workspace end to end with Next.js 15, React 19, TypeScript, FastAPI, Redis and Supabase.
+- Document question answering over PDF, DOCX, CSV and scanned pages, with citations for each sentence and flags on unsupported claims.
+- Real-time project boards over WebSockets, with presence, conflict handling and offline replay.
+- LangGraph workflows that pause for human approval, and protection that stops document text from granting tool access.
+
+### AI/ML Intern, AI Tech Gen Technologies
+*October – November 2026*
+
+- Completed the remote Artificial Intelligence and Machine Learning internship programme.
+
+### Data Analyst Intern, Joshu Finserv
+*June – October 2026*
+
+- Checked customer information and documents for loan applications, working with banking partners.
+- Found discrepancies in customer records and handled sensitive information confidentially.
+- Supported web application development across frontend, backend and REST API integration.
+
+## Projects
+
+### Veyra AI (2026)
+An AI workspace that turns documents into verified answers, plans, reports and approved actions. AI can propose changes, but nothing happens until a person approves it. The source code is private.
+
+`Next.js` `React` `TypeScript` `FastAPI` `LangGraph` `Google Gemini` `Supabase` `pgvector` `Redis`
+
+### Project Gundam (2026)
+A four-legged robot with 12 motorised joints that sees a target, decides where to go and walks there by itself. Everything runs on one Raspberry Pi 5, with no GPU and no cloud. It detects objects at 7–15 FPS and cost under ₹35,000 in hardware, funded by an MSRIT Student Project Seed Grant. Built with Yash Budhia and H V Spurthi.
+
+`Raspberry Pi 5` `YOLO26 nano` `OpenCV` `Python` `Flask`
+
+### MedBot (2025)
+A chatbot that answers questions about uploaded heart reports and shows the sources behind each answer. This was a team project, and it won Best Technical Project at the MSRIT hackathon.
+
+`Node.js` `Express` `React` `MongoDB` `Google Gemini` `Hugging Face`
+
+### Network Vulnerability Scanner (2024)
+Scans many hosts, puts the most serious known vulnerabilities (CVEs) first and produces a PDF report with severity scores.
+
+`Python` `Nmap` `Nessus API`
+
+There is more on each project on [my portfolio](https://vishesh-gupta-dev.vercel.app/#projects).
+
+## Skills
+
+| Area | Tools |
 | --- | --- |
-| **Hero** | Name, focus areas (Applied AI · Full-stack Development · Cybersecurity), a live Bengaluru clock, and links to the projects and the resume |
-| **Projects** | A project archive. Each card opens a full "project file" with the brief, what was built, results and the tech stack. It can switch between a sideways board and a list |
-| **Skills** | The toolkit, filterable by AI, languages, full-stack, and cloud and tools |
-| **Experience and education** | Roles, studies and certifications |
-| **Resume** | A preview of the resume with a PDF download |
-| **Contact** | Email (opens a new message in Gmail), LinkedIn and GitHub |
+| **AI** | LangChain, LangGraph, Anthropic API, OpenAI API, Google Gemini, Hugging Face, RAG, FAISS, Pinecone, pgvector, YOLO |
+| **Languages** | Python, TypeScript, JavaScript, Java, C, C++, SQL |
+| **Full-stack** | Next.js, React, Node.js, Express, FastAPI, Flask, GraphQL, REST, WebSockets, MongoDB, PostgreSQL, Redis, Supabase |
+| **Cloud and DevOps** | Docker, GitHub Actions, AWS (EC2, S3, Lambda), Google Cloud, Vercel, Render, Sentry |
+| **Testing and tools** | pytest, Vitest, Playwright, ESLint, Ruff, Git, Linux, Postman, Raspberry Pi |
 
-### Featured projects
+## Education and certifications
 
-- **Veyra AI**: an AI workspace (Next.js, FastAPI, Supabase, LangGraph).
-- **Project Gundam**: a 12-DOF quadruped robot that tracks objects on a Raspberry Pi 5 with YOLO26 nano, with no GPU and no cloud. It reaches 14.2–15.1 FPS on the device. This was a team project with Yash Budhia and H V Spurthi.
-- **MedBot** and a **Network Vulnerability Scanner**.
+- **Bachelor of Engineering in Computer Science (Cyber Security)**, MS Ramaiah Institute of Technology, Bengaluru. Graduated July 2026.
+- **Google Cloud Career Launchpad, Cybersecurity track**, May 2025. [View certificate](public/cert-google-cybersecurity.webp)
+- **AWS Academy Graduate, Cloud Foundations**, May 2025. [Verify on Credly](https://www.credly.com/go/Td216y7e)
 
-## Interaction details
+## Get in touch
 
-- A loading screen on first visit, and scroll-triggered reveals
-- A targeting-style cursor with page coordinates and a fading trail, plus a scroll-progress bar
-- Modal "file" views with keyboard support (Esc closes them, focus stays inside), previous/next buttons and a locked background
-- Responsive from 360 px phones to wide desktops
-- Respects `prefers-reduced-motion`: the loader, cursor effects and marquee turn off
-- Works without JavaScript: projects fall back to a plain expandable list
+For roles, collaborations or a question about my work, [email me](mailto:visheshgupta1214@gmail.com) or [message me on LinkedIn](https://www.linkedin.com/in/vishesh-gupta1214). Most of my project code is in private repositories, so ask if you would like a walkthrough.
 
-## Tech stack
+---
 
-- **Framework:** Next.js 15 (App Router, static export), React 19, TypeScript
-- **Styling:** Tailwind CSS v4 and hand-written CSS with design tokens (`--bg`, `--text`, `--accent`, …)
-- **Motion:** Motion (`motion/react`)
-- **Icons:** lucide-react, and Simple Icons for brand logos (inlined, so only the icons the site uses are shipped)
-- **Fonts:** Playfair Display, Inter and JetBrains Mono
+<details>
+<summary><strong>About this repository</strong></summary>
 
-## Running it locally
+This is the source code of [my portfolio site](https://vishesh-gupta-dev.vercel.app). It is built with Next.js 15, React 19, TypeScript and Tailwind CSS v4, and exported as static files.
+
+Run it locally:
 
 ```bash
-pnpm install       # or npm install
+pnpm install
 pnpm dev           # http://localhost:3000
-```
-
-Build the static site:
-
-```bash
 pnpm build         # writes the static site to ./out
 ```
 
-To preview the built site, serve `./out` with any static file server. For example:
+| Path | What it holds |
+| --- | --- |
+| `app/` | Layout, page and global styles |
+| `components/` | Hero, Projects, Skills, resume viewer and effects |
+| `lib/content.ts` | All of the site's text |
+| `public/` | Images, certificates and the resume PDF |
+| `scripts/` | Icon generator, and the source of the sample scan report and link preview image |
 
-```bash
-python -m http.server 4173 --directory out
-```
+The scan report picture on the site is a labelled mock-up with made-up hosts.
 
-## Project structure
-
-```
-app/            layout, page and global styles
-components/     Hero, Projects, Skills, Dossier (resume), Cursor, Loader, …
-lib/content.ts  all of the site's text: profile, projects, skills, experience
-lib/icons.ts    generated brand-icon paths (do not edit by hand)
-scripts/        gen-icons.mjs, which regenerates lib/icons.ts from simple-icons
-public/         portrait, project images, certificates and the resume PDF
-```
-
-### Editing content
-
-All of the copy lives in `lib/content.ts`. Every claim there can be traced to my resume, a project README or a project report. "Background" and "Ideas for a next version" are general reading, and the scanner picture is a labelled mock-up. To add a brand logo, add its Simple Icons slug to `scripts/gen-icons.mjs` and run:
-
-```bash
-node scripts/gen-icons.mjs
-```
-
-## Contact
-
-- Email: [visheshgupta1214@gmail.com](mailto:visheshgupta1214@gmail.com)
-- LinkedIn: [vishesh-gupta1214](https://www.linkedin.com/in/vishesh-gupta1214)
-- GitHub: [Visshesh](https://github.com/Visshesh)
+</details>

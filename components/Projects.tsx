@@ -186,7 +186,7 @@ function ProjectBody({ project }: { project: Project }) {
         {project.team && (
           <Detail label='Team'>
             <p>
-              {project.team.members.join(', ')}
+              {project.team.members?.join(', ') ?? project.team.context}
               {project.team.guide && `. Guide: ${project.team.guide}`}.
             </p>
           </Detail>
@@ -333,11 +333,13 @@ function ProjectFile({ project, index, phase }: { project: Project; index: numbe
             {project.team && (
               <>
                 <h3 className='label file-side-title'>Team</h3>
-                <ul className='file-team'>
-                  {project.team.members.map(name => (
-                    <li key={name}>{name}</li>
-                  ))}
-                </ul>
+                {project.team.members && (
+                  <ul className='file-team'>
+                    {project.team.members.map(name => (
+                      <li key={name}>{name}</li>
+                    ))}
+                  </ul>
+                )}
                 {project.team.guide && <p className='file-note'>Guide: {project.team.guide}</p>}
                 {project.team.context && <p className='file-note'>{project.team.context}</p>}
               </>

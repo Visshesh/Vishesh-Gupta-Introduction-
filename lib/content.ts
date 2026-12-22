@@ -1,7 +1,7 @@
 // All copy on the site. Sources: the October 2026 resume (education, experience,
 // skills, four of the projects), the Veyra AI README plus its stack table, and the
-// Project Gundam report and write-up (hardware, software, measured results), and the MedBot README
-// and architecture diagram. The "Background" and "Ideas for a next version" sections are general reading with their
+// Project Gundam report and write-up (hardware, software, measured results), and the MedBot README,
+// architecture diagram and source code. The "Background" and "Ideas for a next version" sections are general reading with their
 // sources linked, not claims about what was built. The scanner picture is a mock-up (scripts/visuals) and says so.
 // Nothing here should be added unless it can be traced to one of those.
 
@@ -55,7 +55,7 @@ export type Project = {
   image?: { src: string; alt: string; width: number; height: number; diagram?: boolean; caption?: string }
   featured?: boolean
   /** A team project names everyone, so "What I built" becomes "What we built" */
-  team?: { members: string[]; guide?: string; context?: string }
+  team?: { members?: string[]; guide?: string; context?: string }
   /** Headline numbers for the file's side panel */
   specs?: { label: string; value: string }[]
   /** Deeper write-up sections shown after "What we built" */
@@ -290,51 +290,60 @@ export const PROJECTS: Project[] = [
   {
     id: 'medbot',
     title: 'MedBot',
-    subtitle: 'GraphRAG chatbot for heart reports',
-    category: 'Healthcare NLP · Agentic AI',
+    subtitle: 'RAG chatbot for heart reports',
+    category: 'Healthcare AI · RAG',
     year: '2025',
     problem:
-      'Heart reports are long and dense, and checking them against clinical guidelines takes a specialist time. MedBot lets you upload heart-related reports and ask any question about them, with answers grounded in the guidelines.',
+      'Heart reports are long and dense, and it is hard to know what the results mean. MedBot lets you upload heart-related reports and ask any question about them in plain language.',
     built: [
-      'A chatbot that takes uploaded heart reports and answers questions about them, such as whether the care follows the guidelines.',
-      'A GraphRAG pipeline that stores clinical guidelines as a knowledge graph, so the model reasons over how the rules relate instead of over loose text snippets.',
-      'A fine-tuned clinical NLP pipeline that summarises clinical reports.',
-      'An agentic clarification loop that requests follow-up data when confidence drops below a threshold.'
+      'A chatbot that takes uploaded PDF reports and answers questions about them, returning the sources behind each answer.',
+      'A retrieval pipeline that searches two places by meaning: the uploaded report, and a knowledge base of heart and diabetes information.',
+      'Extraction of test values and medical entities from each report.',
+      'Prompt rules that keep the patient’s own values separate from reference ranges, so the model does not present one as the other.'
     ],
     results: [
       'Cut estimated physician review time by 35%.',
       'Awarded Best Technical Project at the MSRIT hackathon.'
     ],
-    tech: [t('Python', 'python'), t('Hugging Face Transformers', 'huggingface'), t('spaCy', 'spacy'), t('Flask', 'flask'), t('LangChain', 'langchain')],
+    team: { context: 'Team project, MSRIT' },
+    tech: [
+      t('Node.js', 'nodedotjs'),
+      t('Express', 'express'),
+      t('React', 'react'),
+      t('MongoDB', 'mongodb'),
+      t('Google Gemini', 'googlegemini'),
+      t('Hugging Face models', 'huggingface')
+    ],
     image: {
       src: '/medbot-architecture.webp',
       diagram: true,
-      alt: 'MedBot architecture: a heart report flows through a retrieval module (NLP extractor and a clinical guideline knowledge graph) and a generation module (prompt construction and an LLM) to an adherence assessment with citations.',
+      alt: 'MedBot design diagram: a heart report flows through a retrieval module (NLP extractor and a clinical guideline knowledge graph) and a generation module (prompt construction and an LLM) to an adherence assessment with citations.',
       width: 1198,
-      height: 1116
+      height: 1116,
+      caption: 'The original GraphRAG design. The current code answers with vector search instead.'
     },
     sections: [
       {
-        title: 'Retrieval module',
+        title: 'Retrieval',
         items: [
-          'An NLP information extractor pulls the entities and findings out of the patient heart report.',
-          'The findings are mapped onto a clinical guideline knowledge graph and queried for the rules that apply.',
-          'The query returns both the relevant guideline rules and the graph path that supports them.'
+          'Each report is split into overlapping chunks and turned into embeddings with a Hugging Face model (all-MiniLM-L6-v2) running in Node.js.',
+          'A question is matched by cosine similarity against the report’s chunks, and against the knowledge base.',
+          'If no chunks match, the search falls back to the test values extracted from the report.'
         ]
       },
       {
-        title: 'Generation module',
+        title: 'Generation',
         items: [
-          'The prompt is built from three parts: the matching guideline rules, the original report text and the user’s question.',
-          'The LLM answers from that augmented prompt, using the knowledge-graph path as evidence.',
-          'The output is an adherence assessment with citations back to the guidelines.'
+          'The prompt combines the matching parts of the report, the relevant medical knowledge and the user’s question.',
+          'Google Gemini writes the answer. It is told to quote exact values from the report and never to invent results or medication.',
+          'The response lists its sources, marked as patient document or medical knowledge.'
         ]
       },
       {
-        title: 'Why GraphRAG',
+        title: 'The GraphRAG design',
         items: [
-          'Guidelines define rules that depend on each other. Standard RAG retrieves separate text snippets and can struggle to combine rules spread across them.',
-          'A knowledge graph keeps those relationships explicit, which can make adherence checks more accurate and easier to explain.'
+          'The design stores clinical guidelines as a knowledge graph. Guideline rules depend on each other, and standard RAG can struggle to combine rules spread across separate snippets.',
+          'Today the code builds a simple graph of the entities in each report and stores it, but does not yet use it to answer. That is the next step.'
         ]
       },
       {
