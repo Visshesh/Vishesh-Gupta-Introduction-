@@ -2,7 +2,7 @@
 
 # Hi, I'm Vishesh Gupta
 
-I'm a **Full-Stack Developer Intern at Zool Tech Solutions** and a Computer Science (Cyber Security) graduate of MS Ramaiah Institute of Technology, based in Bengaluru, India. I build agentic AI systems, full-stack web applications and security tooling.
+I'm a **full-stack developer** and Computer Science (Cyber Security) graduate of MS Ramaiah Institute of Technology, based in Bengaluru, India. I build agentic AI systems, full-stack web applications and security tooling, most recently as an intern at Zool Tech Solutions.
 
 **[Portfolio](https://vishesh-gupta-dev.vercel.app)** · **[Resume (PDF)](public/vishesh-gupta-resume.pdf)** · **[LinkedIn](https://www.linkedin.com/in/vishesh-gupta1214)** · **[Email](mailto:visheshgupta1214@gmail.com)**
 
@@ -15,9 +15,9 @@ I'm a **Full-Stack Developer Intern at Zool Tech Solutions** and a Computer Scie
 ## Experience
 
 ### Full-Stack Developer Intern, Zool Tech Solutions
-*November 2026 – present*
+*November – December 2026*
 
-- Building a secure AI workspace end to end with Next.js 15, React 19, TypeScript, FastAPI, Redis and Supabase.
+- Built a secure AI workspace end to end with Next.js 15, React 19, TypeScript, FastAPI, Redis and Supabase.
 - Document question answering over PDF, DOCX, CSV and scanned pages, with citations for each sentence and flags on unsupported claims.
 - Real-time project boards over WebSockets, with presence, conflict handling and offline replay.
 - LangGraph workflows that pause for human approval, and protection that stops document text from granting tool access.

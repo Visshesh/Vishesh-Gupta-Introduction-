@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
-import { EDUCATION, EXPERIENCE, PROFILE } from '@/lib/content'
+import { EDUCATION, PROFILE } from '@/lib/content'
 import './globals.css'
 
 // The fonts are stored in app/fonts (latin subset, variable weights from Google Fonts, SIL Open Font
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
   title: 'Vishesh Gupta — Applied AI, Full-stack Development, Cybersecurity',
   description:
-    'Portfolio of Vishesh Gupta, Full-Stack Developer Intern at Zool Tech Solutions and Computer Science (Cyber Security) graduate: agentic AI systems, full-stack applications and security tooling.',
+    'Portfolio of Vishesh Gupta, full-stack developer and Computer Science (Cyber Security) graduate: agentic AI systems, full-stack applications and security tooling.',
   authors: [{ name: 'Vishesh Gupta' }],
   openGraph: {
     title: 'Vishesh Gupta — Portfolio',
@@ -59,7 +59,6 @@ export const metadata: Metadata = {
 const LOADER_SCRIPT = `(function(){var d=document.documentElement,h=history,l=location,p=performance;d.classList.add('js');try{if('scrollRestoration' in h)h.scrollRestoration='manual';var n=p.getEntriesByType&&p.getEntriesByType('navigation')[0];var re=n?n.type==='reload':p.navigation&&p.navigation.type===1;if(re&&l.hash)h.replaceState(h.state,'',l.pathname+l.search)}catch(e){}if(!l.hash)scrollTo(0,0);if(l.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('is-loading');var off=function(){d.classList.remove('is-loading')};setTimeout(off,9000);requestAnimationFrame(function(){window.__vgPaint=p.now();setTimeout(off,4500)})})()`
 
 // Tells search engines who the page is about. Every value is already on the page.
-const [currentJob] = EXPERIENCE
 const PERSON_JSON = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
@@ -70,8 +69,7 @@ const PERSON_JSON = JSON.stringify({
     url: SITE_URL,
     image: `${SITE_URL}/portrait-640.webp`,
     description: PROFILE.summary,
-    jobTitle: currentJob.role,
-    worksFor: { '@type': 'Organization', name: currentJob.org },
+    jobTitle: 'Full-Stack Developer',
     alumniOf: { '@type': 'CollegeOrUniversity', name: EDUCATION.school },
     address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
     knowsAbout: PROFILE.roles,

@@ -17,7 +17,7 @@ export const PROFILE = {
   gmail: 'https://mail.google.com/mail/?view=cm&fs=1&to=visheshgupta1214@gmail.com',
   resume: '/vishesh-gupta-resume.pdf',
   summary:
-    'Full-Stack Developer Intern at Zool Tech Solutions and a Computer Science (Cyber Security) graduate of MS Ramaiah Institute of Technology. I build agentic AI systems, full-stack web applications and security tooling.'
+    'Full-stack developer and Computer Science (Cyber Security) graduate of MS Ramaiah Institute of Technology. I build agentic AI systems, full-stack web applications and security tooling, most recently as an intern at Zool Tech Solutions.'
 }
 
 // GoatCounter site code for the visitor counter in the footer (the part before .goatcounter.com).
@@ -483,9 +483,9 @@ export const EXPERIENCE = [
   {
     role: 'Full-Stack Developer Intern',
     org: 'Zool Tech Solutions',
-    dates: 'November 2026 – Present',
+    dates: 'November 2026 – December 2026',
     points: [
-      'Building a secure AI workspace end to end: a Next.js 15, React 19 and TypeScript frontend, a Python FastAPI backend with a background worker and Redis, and Supabase for data and authentication.',
+      'Built a secure AI workspace end to end: a Next.js 15, React 19 and TypeScript frontend, a Python FastAPI backend with a background worker and Redis, and Supabase for data and authentication.',
       'Document question answering over PDF, DOCX, CSV and scanned pages (OCR), with hybrid search and sentence-level citations that flag unsupported claims.',
       'Real-time project boards over WebSockets, with presence, conflict handling and offline replay.',
       'Durable LangGraph workflows that pause for human approval, and prompt-injection protection so document text can never grant tool access.',
