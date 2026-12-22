@@ -19,7 +19,7 @@ The site is a single long page with a dark, technical look. It is built with Nex
 
 - **Veyra AI**: an AI workspace (Next.js, FastAPI, Supabase, LangGraph).
 - **Project Gundam**: a 12-DOF quadruped robot that tracks objects on a Raspberry Pi 5 with YOLO26 nano, with no GPU and no cloud. It reaches 14.2–15.1 FPS on the device. This was a team project with Yash Budhia and H V Spurthi.
-- **MedBot**, **Secure AI Chat** and a **Network Vulnerability Scanner**.
+- **MedBot** and a **Network Vulnerability Scanner**.
 
 ## Interaction details
 
@@ -70,7 +70,7 @@ public/         portrait, project images, certificates and the resume PDF
 
 ### Editing content
 
-All of the copy lives in `lib/content.ts`. Every claim there can be traced to my resume, a project README or a project report. To add a brand logo, add its Simple Icons slug to `scripts/gen-icons.mjs` and run:
+All of the copy lives in `lib/content.ts`. Every claim there can be traced to my resume, a project README or a project report. "Background" and "Ideas for a next version" are general reading, and the scanner picture is a labelled mock-up. To add a brand logo, add its Simple Icons slug to `scripts/gen-icons.mjs` and run:
 
 ```bash
 node scripts/gen-icons.mjs

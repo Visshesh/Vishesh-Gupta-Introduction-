@@ -2,7 +2,7 @@
 // skills, four of the projects), the Veyra AI README plus its stack table, and the
 // Project Gundam report and write-up (hardware, software, measured results), and the MedBot README
 // and architecture diagram. The "Background" and "Ideas for a next version" sections are general reading with their
-// sources linked, not claims about what was built. The chat and scanner pictures are mock-ups (scripts/visuals) and say so.
+// sources linked, not claims about what was built. The scanner picture is a mock-up (scripts/visuals) and says so.
 // Nothing here should be added unless it can be traced to one of those.
 
 export const PROFILE = {
@@ -345,60 +345,6 @@ export const PROJECTS: Project[] = [
           'Zakka et al. (CLEAR): entity-augmented retrieval that finds clinical entities first, then retrieves the text around them.',
           'Wu et al.: RAG combined with chain-of-thought reasoning over medical ontologies for rare-disease diagnosis.',
           'Ran et al. (Ram-EHR): retrieval from medical knowledge graphs such as UMLS to improve predictions from health records.'
-        ]
-      }
-    ]
-  },
-  {
-    id: 'chat',
-    title: 'Secure AI Chat Platform',
-    subtitle: 'Secure Full-Stack AI Chat Platform',
-    category: 'Full-stack · AI',
-    year: '2024',
-    problem: 'Multi-user AI chat needs live streaming answers, memory and access control without giving up security.',
-    built: [
-      'Real-time streaming LLM responses with conversation memory.',
-      'Multi-user role-based access control (RBAC) with JWT authentication.',
-      'An assistant that queries a live database inline within the conversation flow.',
-      'Containerised with Docker and a full CI/CD pipeline on GitHub Actions.'
-    ],
-    tech: [
-      t('MongoDB', 'mongodb'),
-      t('Express', 'express'),
-      t('React', 'react'),
-      t('Node.js', 'nodedotjs'),
-      t('Anthropic API', 'anthropic'),
-      t('JWT', 'jsonwebtokens'),
-      t('Redis', 'redis'),
-      t('Docker', 'docker'),
-      t('GitHub Actions', 'githubactions')
-    ],
-    image: {
-      src: '/chat-sample.webp',
-      alt: 'Mock-up of the chat, marked as sample data: an analyst asks which orders over ₹10,000 are unpaid, the assistant queries the database inside the conversation and lists three orders, then narrows the list when asked a follow-up.',
-      width: 1440,
-      height: 900,
-      caption: 'Illustrative mock-up. The people, orders and amounts are made up.'
-    },
-    sections: [
-      {
-        title: 'Background: securing AI chat',
-        items: [
-          'Prompt injection is the first entry in the OWASP Top 10 for LLM applications (2025): text in a prompt or a document can change what the model does.',
-          'OWASP recommends least privilege: give the model only the access its task needs, and handle sensitive functions in code instead of handing them to the model.',
-          'Permission checks belong in the systems behind the model, running as the signed-in user. The model should never decide what is allowed.'
-        ],
-        sources: [
-          { label: 'OWASP LLM01: Prompt Injection', href: 'https://genai.owasp.org/llmrisk/llm01-prompt-injection/' },
-          { label: 'OWASP LLM06: Excessive Agency', href: 'https://genai.owasp.org/llmrisk/llm062025-excessive-agency/' }
-        ]
-      },
-      {
-        title: 'Ideas for a next version',
-        items: [
-          'A set of known injection prompts that runs in CI, so a change that weakens a guard fails the build.',
-          'Per-user token budgets, to cap cost and abuse.',
-          'Human approval before any action that writes data.'
         ]
       }
     ]

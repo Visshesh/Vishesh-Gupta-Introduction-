@@ -1,4 +1,4 @@
-// Redraws the sample pictures and the link preview image in public/ from the HTML in this folder.
+// Redraws the sample picture and the link preview image in public/ from the HTML in this folder.
 // Run: node scripts/visuals/render.mjs   (needs Microsoft Edge or Google Chrome; set BROWSER to use another path)
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdtempSync, rmSync, statSync } from 'node:fs'
@@ -35,7 +35,6 @@ const shot = async (name, width, height) => {
 }
 
 await (await shot('scanner', 1440, 900)).webp({ quality: 86 }).toFile(path.join(out, 'scanner-sample.webp'))
-await (await shot('chat', 1440, 900)).webp({ quality: 86 }).toFile(path.join(out, 'chat-sample.webp'))
 await (await shot('og', 1200, 630)).jpeg({ quality: 88 }).toFile(path.join(out, 'og.jpg'))
 try {
   rmSync(tmp, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 })
