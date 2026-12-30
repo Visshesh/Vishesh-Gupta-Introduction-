@@ -114,6 +114,11 @@ export default function Home() {
                       <li key={point}>{point}</li>
                     ))}
                   </ul>
+                  {job.certificate && (
+                    <a href={job.certificate} target='_blank' rel='noreferrer' className='u-link label cert-link' aria-label={`View certificate: ${job.org} internship (opens in a new tab)`}>
+                      View certificate ↗
+                    </a>
+                  )}
                 </div>
               </article>
             ))}

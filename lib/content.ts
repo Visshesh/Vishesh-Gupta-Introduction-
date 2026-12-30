@@ -491,6 +491,7 @@ export const EXPERIENCE = [
       'Durable LangGraph workflows that pause for human approval, and prompt-injection protection so document text can never grant tool access.',
       'A tamper-evident change history and audit trail, CI running Ruff, mypy, pytest, ESLint, tsc and Vitest, and deployment on Vercel and Render.'
     ],
+    certificate: '/cert-zool-internship.webp',
     photo: {
       thumb: '/zool-team-480.webp',
       full: '/zool-team.webp',
@@ -507,7 +508,8 @@ export const EXPERIENCE = [
     points: [
       'Completed the remote Artificial Intelligence & Machine Learning internship programme (10 October – 10 November 2026).',
       'Certificate of internship completion No. ATG/INT/2026/1044, issued 10 November 2026.'
-    ]
+    ],
+    certificate: '/cert-aitechgen-internship.webp'
   },
   {
     role: 'Data Analyst Intern',
