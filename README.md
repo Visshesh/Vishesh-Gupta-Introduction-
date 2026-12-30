@@ -15,7 +15,7 @@ I'm a **full-stack developer** and Computer Science (Cyber Security) graduate of
 ## Experience
 
 ### Full-Stack Developer Intern, Zool Tech Solutions
-*November – December 2026*
+*November – December 2026* · [View certificate](public/cert-zool-internship.webp)
 
 - Built a secure AI workspace end to end with Next.js 15, React 19, TypeScript, FastAPI, Redis and Supabase.
 - Document question answering over PDF, DOCX, CSV and scanned pages, with citations for each sentence and flags on unsupported claims.
@@ -23,7 +23,7 @@ I'm a **full-stack developer** and Computer Science (Cyber Security) graduate of
 - LangGraph workflows that pause for human approval, and protection that stops document text from granting tool access.
 
 ### AI/ML Intern, AI Tech Gen Technologies
-*October – November 2026*
+*October – November 2026* · [View certificate](public/cert-aitechgen-internship.webp)
 
 - Completed the remote Artificial Intelligence and Machine Learning internship programme.
 
